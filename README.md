@@ -1,16 +1,131 @@
-# React + Vite
+# 🎮 Geometric Hell — React Bullet Hell Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 Overview
 
-Currently, two official plugins are available:
+**Geometric Hell** is a fast-paced 2D bullet hell shooter built using **React + HTML5 Canvas**.  
+The game emphasizes smooth gameplay, geometric visuals, and real-time rendering without relying on React state for performance-critical logic.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🎮 Gameplay
 
-## Expanding the ESLint configuration
+- WASD / Arrow key movement
+- Mouse-based aiming and shooting
+- Increasing difficulty over time
+- Score-based progression
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 👾 Enemy Types
+
+- **Chaser (Square)**  
+  Moves directly toward the player
+
+- **Shooter (Hexagon)**  
+  Fires bullets at intervals
+
+- **Spinner (Purple Hexagon)**  
+  Emits radial bullet patterns (bullet hell mechanic)
+
+---
+
+### 💥 Game Feel (Juice)
+
+- Screen shake on damage
+- Particle explosion effects
+- Bullet trails
+- Glow effects for neon-style visuals
+
+---
+
+### 🧠 Systems Implemented
+
+- Real-time game loop (`requestAnimationFrame`)
+- Collision detection system
+- Enemy spawning + difficulty scaling
+- Health + invincibility frames
+- State-based UI system
+
+---
+
+## 🧩 Game Flow
+
+### States
+
+- `menu` → Start screen  
+- `playing` → Active gameplay  
+- `gameover` → End screen with restart  
+
+
+---
+
+## 🕹 Controls
+
+| Action        | Input         |
+|--------------|--------------|
+| Move         | W / A / S / D |
+| Aim          | Mouse         |
+| Shoot        | Mouse Click   |
+| Start/Restart| Mouse Click   |
+
+---
+
+## 🏗 Architecture
+
+### 🔁 Game Loop
+
+- Runs using `requestAnimationFrame`
+- Handles updates and rendering every frame
+
+### 🧠 Separation of Concerns
+
+- React → UI mounting only  
+- Canvas → Game rendering + logic  
+
+---
+
+### ⚙️ Core Systems
+
+#### 1. Player System
+
+- Position, velocity, rotation  
+- Health and invincibility logic  
+
+#### 2. Enemy System
+
+- Multiple enemy behaviors  
+- Cooldown-based attacks  
+
+#### 3. Bullet System
+
+- Player bullets  
+- Enemy bullets  
+- Lifetime and movement  
+
+#### 4. Collision System
+
+- Bullet ↔ Enemy  
+- Enemy ↔ Player  
+- Bullet ↔ Player  
+
+#### 5. Effects System
+
+- Particles  
+- Screen shake  
+- Visual feedback  
+
+#### 6. UI System
+
+- Score display  
+- Health bar  
+- Menu & Game Over screens  
+
+---
+
+## 📊 Difficulty System
+
+- Enemy spawn rate increases over time  
+- Difficulty is capped to prevent impossible gameplay  
+
+```js
+difficulty = Math.min(difficulty + 0.01, 3);
